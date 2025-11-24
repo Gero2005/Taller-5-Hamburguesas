@@ -42,35 +42,44 @@ public class ProductoAjustado implements Producto
     /**
      * Retorna el precio del producto ajustado, que debe ser igual al del producto base, sumándole el precio de los ingredientes adicionales.
      */
+
+    public void agregarIngrediente(Ingrediente ingrediente) {
+        agregados.add(ingrediente);
+    }
+
+    public void eliminarIngrediente(Ingrediente ingrediente) {
+        eliminados.add(ingrediente);
+    }
+
+    
     @Override
     public int getPrecio( )
     {
-        return 0;
+        int precio = productoBase.getPrecio();
+        for (Ingrediente ing : agregados) {
+            precio += ing.getCostoAdicional();
+        }
+        return precio;
     }
 
-    /**
-     * Genera el texto que debe aparecer en la factura.
-     * 
-     * El texto incluye el producto base, los ingredientes adicionales con su costo, los ingredientes eliminados, y el precio total
-     */
+   
     @Override
     public String generarTextoFactura( )
     {
-        StringBuffer sb = new StringBuffer( );
-        sb.append( productoBase );
-        for( Ingrediente ing : agregados )
-        {
-            sb.append( "    +" + ing.getNombre( ) );
-            sb.append( "                " + ing.getCostoAdicional( ) );
+        StringBuffer sb = new StringBuffer();
+        sb.append(productoBase.getNombre() + " (Ajustado)\n");
+        
+        for (Ingrediente ing : eliminados) {
+            sb.append("    -" + ing.getNombre() + "\n");
         }
-        for( Ingrediente ing : eliminados )
-        {
-            sb.append( "    -" + ing.getNombre( ) );
+        
+        for (Ingrediente ing : agregados) {
+            sb.append("    +" + ing.getNombre() + " - $" + ing.getCostoAdicional() + "\n");
         }
-
-        sb.append( "            " + getPrecio( ) + "\n" );
-
-        return sb.toString( );
+        
+        sb.append("            Total: $" + getPrecio() + "\n");
+        return sb.toString();
     }
+    
 
 }

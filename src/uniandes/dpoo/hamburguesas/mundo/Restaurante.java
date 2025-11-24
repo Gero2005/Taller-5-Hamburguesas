@@ -103,6 +103,9 @@ public class Restaurante
 
         String nombreArchivo = PREFIJO_FACTURAS + pedidoEnCurso.getIdPedido( ) + ".txt";
         pedidoEnCurso.guardarFactura( new File( CARPETA_FACTURAS + nombreArchivo ) );
+        
+        // AGREGAR: Guardar el pedido en el historial
+        pedidos.add(pedidoEnCurso);
         pedidoEnCurso = null;
     }
 
@@ -311,3 +314,4 @@ public class Restaurante
     }
 
 }
+

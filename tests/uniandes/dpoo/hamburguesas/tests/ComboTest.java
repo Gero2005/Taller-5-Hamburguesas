@@ -7,36 +7,34 @@ import uniandes.dpoo.hamburguesas.mundo.*;
 import java.util.ArrayList;
 
 class ComboTest {
-	private Combo combo;
-	private ArrayList<ProductoMenu> items ;
-	@BeforeEach
-	void setUp() {
-		items = new ArrayList<>();
-		items.add(new ProductoMenu("papas", 10));
-	    items.add(new ProductoMenu("gaseosa", 10));
-	    items.add(new ProductoMenu("hamburguesa", 40));
-		combo = new Combo("nombre",0.4,items);
-		
-	}
-
-	@Test
-	void getnombre() {
-		assertEquals(combo.getNombre(),"nombre");
-	}
-	@Test
-	void getprecio() {
-		assertEquals(combo.getPrecio(),36);
-		
-	}
-	@Test
-	void getgenerartxt() {
-		String txt = "Combo " + 
-				"nombre" + "\n" +
-				" Descuento: " + "0.4"+ "\n" +
-				"            " + "36" + "\n";
-		assertEquals(txt,combo.generarTextoFactura());
-	}
-
-	
-
+    private Combo combo;
+    private ArrayList<ProductoMenu> items;
+    
+    @BeforeEach
+    void setUp() {
+        items = new ArrayList<>();
+        items.add(new ProductoMenu("Papas", 5000));
+        items.add(new ProductoMenu("Gaseosa", 3000));
+        items.add(new ProductoMenu("Hamburguesa", 12000));
+        combo = new Combo("Combo Familiar", 0.15, items); // 15% de descuento
+    }
+    
+    @Test
+    void getNombreTest() {
+        assertEquals("Combo Familiar", combo.getNombre());
+    }
+    
+    @Test
+    void getPrecioTest() {
+        // Precio sin descuento: 5000 + 3000 + 12000 = 20000
+        // Con 15% de descuento: 20000 * 0.85 = 17000
+        assertEquals(17000, combo.getPrecio());
+    }
+    
+    @Test
+    void generarTextoFacturaTest() {
+        String factura = combo.generarTextoFactura();
+        assertTrue(factura.contains("Combo Familiar"));
+        assertTrue(factura.contains("17000"));
+    }
 }

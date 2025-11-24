@@ -59,6 +59,9 @@ public class Pedido
      * Retorna el identificador del pedido
      * @return
      */
+    public static void reiniciarContador() {
+        numeroPedidos = 0;
+    }
     public int getIdPedido( )
     {
         return idPedido;
@@ -72,6 +75,7 @@ public class Pedido
     {
         return nombreCliente;
     }
+    
 
     /**
      * Agrega un nuevo producto al pedido
@@ -162,6 +166,9 @@ public class Pedido
         out = new PrintWriter( archivo );
         out.print( factura );
         out.close( );
+    }
+    public ArrayList<Producto> getProductos() {
+        return productos;
     }
 
 }
